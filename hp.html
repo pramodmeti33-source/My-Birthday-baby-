@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Wishes ❤️</title>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ff4e8a,#ff9a9e);
+height:100vh;
+color:white;
+}
+
+.page{
+width:100%;
+height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:absolute;
+top:0;
+left:0;
+animation:fade 1s;
+}
+
+.page.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.9);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-size:2.5rem;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.2rem;
+max-width:350px;
+line-height:1.6;
+}
+
+button{
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4081;
+font-size:1rem;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Hearts */
+.heart{
+position:absolute;
+color:#ffebee;
+font-size:25px;
+animation:floatHeart linear infinite;
+}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(100vh) scale(0.5);
+opacity:0;
+}
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:1;
+}
+}
+
+/* Balloons */
+.balloon{
+position:absolute;
+bottom:-150px;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:rise 12s linear infinite;
+}
+
+.balloon:before{
+content:"";
+position:absolute;
+width:2px;
+height:80px;
+background:white;
+top:90px;
+left:35px;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-130vh);
+}
+}
+
+/* Party dots */
+.party{
+position:absolute;
+width:10px;
+height:10px;
+border-radius:50%;
+animation:partyMove 6s linear infinite;
+}
+
+@keyframes partyMove{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Countdown */
+.countdown{
+font-size:2rem;
+margin-top:20px;
+font-weight:bold;
+}
+
+img{
+width:220px;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+border:5px solid white;
+margin-bottom:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Mobile */
+@media(max-width:600px){
+h1{
+font-size:2rem;
+}
+
+p{
+font-size:1rem;
+}
+
+img{
+width:180px;
+height:180px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop" alt="Love">
+<h1>Happy Birthday My Love ❤️</h1>
+<p>To the most special person in my life.</p>
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>Beautiful Name 🎂</h1>
+<p style="font-size:2rem;font-weight:bold;">YOUR LOVE NAME</p>
+
+<h1 style="margin-top:20px;">Age 🎉</h1>
+<p style="font-size:2rem;font-weight:bold;">20 Years</p>
+
+<div class="countdown" id="countdown"></div>
+
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>Special Wishes 💖</h1>
+<p>
+May your smile always shine brighter than the stars.
+May your dreams come true and your happiness never end.
+You deserve all the love and joy in this world.
+</p>
+
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>I Love You Forever ❤️</h1>
+<p>
+Thank you for making my life beautiful.
+You are my happiness, my best friend, and my everything.
+Happy Birthday once again my love 🎂✨
+</p>
+
+<button onclick="celebrate()">Celebrate 🎊</button>
+</div>
+
+<script>
+let currentPage = 1;
+
+function nextPage(){
+document.getElementById("page"+currentPage).classList.remove("active");
+currentPage++;
+
+document.getElementById("page"+currentPage).classList.add("active");
+
+launchConfetti();
+}
+
+function launchConfetti(){
+confetti({
+particleCount:150,
+spread:90,
+origin:{y:0.6}
+});
+}
+
+/* Final Celebration */
+function celebrate(){
+confetti({
+particleCount:300,
+spread:180
+});
+
+setInterval(()=>{
+confetti({
+particleCount:100,
+spread:120,
+origin:{
+x:Math.random(),
+y:Math.random()-0.2
+}
+});
+},1500);
+}
+
+/* Countdown */
+const birthday = new Date("2026-12-31 00:00:00").getTime();
+
+setInterval(()=>{
+const now = new Date().getTime();
+const distance = birthday - now;
+
+const days = Math.floor(distance / (1000*60*60*24));
+const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+document.getElementById("countdown").innerHTML =
+"🎁 Countdown: " + days + "d " + hours + "h " + minutes + "m";
+},1000);
+
+/* Hearts Effect */
+function createHeart(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤";
+
+heart.style.left = Math.random()*100 + "vw";
+heart.style.animationDuration = (Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+}
+
+setInterval(createHeart,400);
+
+/* Balloons */
+function createBalloon(){
+const balloon = document.createElement("div");
+balloon.classList.add("balloon");
+
+const colors = ["#ff4d6d","#ffb703","#90e0ef","#c77dff","#80ed99"];
+balloon.style.background =
+colors[Math.floor(Math.random()*colors.length)];
+
+balloon.style.left = Math.random()*100 + "vw";
+balloon.style.animationDuration =
+(Math.random()*5+8)+"s";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>{
+balloon.remove();
+},15000);
+}
+
+setInterval(createBalloon,1200);
+
+/* Party Effects */
+function createParty(){
+const dot = document.createElement("div");
+dot.classList.add("party");
+
+const colors = ["yellow","white","pink","cyan","orange"];
+
+dot.style.background =
+colors[Math.floor(Math.random()*colors.length)];
+
+dot.style.left = Math.random()*100 + "vw";
+
+document.body.appendChild(dot);
+
+setTimeout(()=>{
+dot.remove();
+},6000);
+}
+
+setInterval(createParty,200);
+</script>
+
+</body>
+</html>
